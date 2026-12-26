@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task --list
+
+  dev:
+    desc: Run the BBS server
+    cmds:
+      - go run .
+
+  check:
+    desc: Vet the code and run the tests
+    cmds:
+      - go vet ./...
+      - go test ./...
+
+  build:
+    desc: Compile the BBS server
+    cmds:
+      - go build -o bin/bbs-go

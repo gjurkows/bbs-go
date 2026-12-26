@@ -1,0 +1,21 @@
+# Compiled program
+/bin/
+/bbs-go
+
+# Go test binaries, coverage and profiles
+*.test
+*.out
+
+# SQLite databases and their temporary files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Secrets: SSH host keys and local settings
+*_key
+*.pem
+.env
+
+# macOS
+.DS_Store
