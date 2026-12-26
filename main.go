@@ -25,4 +25,14 @@ func main() {
 		}
 		log.Println("Server closed")
 	}()
+
+	conn, err := listener.Accept()
+	if err != nil {
+		log.Println("Error accepting connection:", err)
+		return
+	}
+
+	defer conn.Close()
+
+	log.Printf("Caller connected from %s", conn.RemoteAddr())
 }
