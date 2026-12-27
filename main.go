@@ -26,13 +26,20 @@ func main() {
 		log.Println("Server closed")
 	}()
 
+	if err = serve(listener); err != nil {
+		log.Println("Error serving:", err)
+	}
+}
+
+func serve(listener net.Listener) error {
 	conn, err := listener.Accept()
 	if err != nil {
-		log.Println("Error accepting connection:", err)
-		return
+		return err
 	}
 
 	defer conn.Close()
 
 	log.Printf("Caller connected from %s", conn.RemoteAddr())
+
+	return nil
 }
