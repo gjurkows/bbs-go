@@ -16,12 +16,12 @@ func TestServeReturnsErrorWhenListenerIsClosed(t *testing.T) {
 
 	listener.Close()
 
-	if err := serve(listener); err == nil {
-		t.Fatal("expected an error, got nil")
+	if err := serve(listener); !errors.Is(err, net.ErrClosed) {
+		t.Fatalf("expected %v, got %v", net.ErrClosed, err)
 	}
 }
 
-func TestServeHangsUpAfterAccepting(t *testing.T) {
+func TestServeGreetsThenHangsUp(t *testing.T) {
 	listener, err := net.Listen("tcp", "localhost:0")
 	if err != nil {
 		t.Fatal(err)
@@ -42,9 +42,14 @@ func TestServeHangsUpAfterAccepting(t *testing.T) {
 
 	client.SetReadDeadline(time.Now().Add(time.Second))
 
-	buf := make([]byte, 1)
-	_, err = client.Read(buf)
-	if !errors.Is(err, io.EOF) {
-		t.Fatalf("expected io.EOF, got %v", err)
+	data, err := io.ReadAll(client)
+	if err != nil {
+		t.Fatalf("reading greeting: %v (got %q so far)", err, data)
+	}
+
+	want := greeting
+	got := string(data)
+	if got != want {
+		t.Fatalf("expected %q, got %q", want, got)
 	}
 }
